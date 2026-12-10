@@ -1,0 +1,3 @@
+NADA core source from Christopher Shelley and NADA contributors.
+Source revision 3b4ab22e52befc04cfb7ec850d6093ea7caa8339 in nadalang/core.
+This source snapshot retains authorship and all applicable license notices.

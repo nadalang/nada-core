@@ -1,0 +1,24 @@
+name: Translation report
+description: Suggest a correction with technical and language context.
+body:
+  - type: input
+    id: scope
+    attributes:
+      label: Mapping scope
+      description: Code language, locale/script, surface and optional library.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Term and proposed correction
+      description: Give the canonical term, current display, proposed wording and a short code example.
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Rationale and provenance
+      description: Explain the meaning in context, related forms and potential collisions. State your language experience, any generated suggestions, and source URLs with licenses.
+    validations:
+      required: true

@@ -1,0 +1,58 @@
+{
+  "name": "@nada/core",
+  "version": "0.1.0",
+  "description": "Display spans for localized programming vocabulary over canonical source.",
+  "license": "MPL-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./schema": {
+      "types": "./dist/schema/mapping.d.ts",
+      "import": "./dist/schema/mapping.js"
+    }
+  },
+  "files": [
+    "dist",
+    "examples",
+    "THIRD_PARTY_NOTICES.txt"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && npm run schema",
+    "schema": "tsx scripts/generate-json-schema.ts",
+    "test": "vitest run --maxWorkers=2",
+    "test:watch": "vitest --maxWorkers=2",
+    "clean": "rm -rf dist .tsbuildinfo"
+  },
+  "dependencies": {
+    "tree-sitter-css": "^0.25.0",
+    "tree-sitter-html": "^0.23.2",
+    "tree-sitter-python": "^0.25.0",
+    "tree-sitter-javascript": "^0.25.0",
+    "tree-sitter-typescript": "^0.23.2",
+    "web-tree-sitter": "^0.26.9",
+    "zod": "^4.6.7",
+    "semver": "^7.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.0",
+    "tsx": "^4.22.3",
+    "typescript": "^5.6.3",
+    "vitest": "^5.1.2",
+    "vite": "^8.0.0",
+    "@types/semver": "^7.7.0"
+  },
+  "engines": {
+    "node": ">=22.24.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nadalang/nada-core.git"
+  },
+  "homepage": "https://nadalang.org",
+  "private": true
+}

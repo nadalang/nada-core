@@ -1,0 +1,23 @@
+name: Build @nada/core
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        # windows dropped: a transitive native dep (tree-sitter-sql) fails node-gyp on the win runner; core's
+        # build (tsc + schema) is OS-independent and the shipped runtime is WASM (portable). ubuntu+macos validate it.
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: npm test

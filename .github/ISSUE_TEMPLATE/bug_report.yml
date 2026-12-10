@@ -1,0 +1,16 @@
+name: Bug report
+description: Report a reproducible problem.
+title: ""
+body:
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Include the revision, environment, minimal input, expected result and actual result. Remove credentials and personal information.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Checks and evidence
+      description: Include relevant logs or screenshots with private data removed. Say which checks you ran and which you skipped.
