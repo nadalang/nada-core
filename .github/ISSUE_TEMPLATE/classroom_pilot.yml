@@ -1,0 +1,33 @@
+name: Classroom pilot or teaching feedback
+description: Share feedback from using NADA in a lesson, workshop, or curriculum pilot.
+title: "[Teaching] "
+body:
+  - type: markdown
+    attributes:
+      value: Please do not include any student names, personal details, or unconsented screenshots.
+  - type: input
+    id: locale
+    attributes:
+      label: Human language / locale & script
+      placeholder: "e.g., es, de, pt, ar, ja, zh-Hans"
+    validations:
+      required: true
+  - type: input
+    id: code_lang
+    attributes:
+      label: Programming language(s)
+      placeholder: "e.g., HTML, CSS, JavaScript, Python"
+    validations:
+      required: true
+  - type: textarea
+    id: helped
+    attributes:
+      label: What worked well for learners?
+      placeholder: Which localized terms or exercises made concepts easier to grasp?
+    validations:
+      required: true
+  - type: textarea
+    id: friction
+    attributes:
+      label: Where did learners hit friction?
+      placeholder: Confusing terms, keyboard issues, missing tokens, or setup hurdles.

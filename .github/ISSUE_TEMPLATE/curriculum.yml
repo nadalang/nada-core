@@ -1,0 +1,23 @@
+name: Curriculum improvement or localization
+description: Suggest an exercise, refine a module, or help localize NADA's practical web development curriculum.
+title: "[Curriculum] "
+body:
+  - type: input
+    id: module
+    attributes:
+      label: Stage / module
+      placeholder: "e.g., Stage 1 Module 5 (HTML & CSS), Stage 2 Module 11 (Offline To-Do)"
+    validations:
+      required: true
+  - type: input
+    id: locale
+    attributes:
+      label: Target human language (if localizing)
+      placeholder: "e.g., de, es, pt, ja, ar"
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change or exercise
+      placeholder: Describe the improvement, starter exercise, or localization alignment check.
+    validations:
+      required: true

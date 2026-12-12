@@ -1,21 +1,32 @@
-# Contributing to NADA
+# Contributing to nada-core (and NADA)
 
-Start with this repository's README and license. Explain the problem you want to solve before starting a large change, so the maintainer can confirm the scope and current owner.
+Start with [README.md](README.md) and [LICENSE](LICENSE). Before starting a large change, open an issue or email [chris@nadalang.org](mailto:chris@nadalang.org) to confirm scope.
 
-## Reports and changes
+## How to fork, build, and test
 
-For a bug, include the repository revision, runtime/editor version, a minimal reproduction, expected behavior and actual behavior. Remove credentials and personal, student or client information from examples and logs.
+```sh
+git clone https://github.com/<your-fork>/nada-core.git
+cd nada-core
+npm ci --ignore-scripts
+npm run build
+npm test
+node examples/project.mjs
+```
 
-For a translation, include the code-language ID, locale/script, vocabulary surface or library, canonical term, current display, proposed wording and your reasoning. Say whether you are a native speaker and cite any source with its version and license. Generated suggestions are drafts; identify them as such. Avoid changing one word without checking its concept, related forms and collisions.
+Create a focused branch, add regression tests for any behavior change, verify `npm run build && npm test` pass cleanly, and open a Pull Request.
 
-Keep source files canonical. Preserve existing mappings and contributor attribution. Extend the existing implementation and add a regression check when behavior changes. Run the checks described in this repository; report any skipped checks and why. A successful build alone does not establish translation quality.
+## Role-based ways to help
 
-## Licensing and review
+- **Professional programmers:** Fix Tree-sitter projection edge cases, verify upstream grammar licenses and reproducible build recipes, improve reverse-lookup/Unicode/RTL handling, or build adapters for editors (VS Code, Zed, Neovim, CodeMirror, Monaco).
+- **Professional linguists & translators:** Review collision-firewall concept clusters at [nadalang.org/atlas/clusters](https://nadalang.org/atlas/clusters) and open a Translation Review issue with the artifact version/hash, code language, locale/script, canonical term, current display, proposed wording, and sibling collision checks.
+- **Teachers:** Run a small consented classroom pilot using [web.nada.build](https://web.nada.build) or `nada-core` and report which localized terms clarify concepts vs. cause confusion.
+- **Curriculum designers:** Help refine and localize the practical full-stack web development curriculum at [nadalang.org/curriculum](https://nadalang.org/curriculum).
 
-Submit only work you are entitled to contribute. Contributions use the existing license applicable to the changed files. Identify third-party code, data and assets and retain their required notices. There is no separate copyright assignment requirement.
+## Rules for safe contributions
 
-Christopher Shelley reviews changes and release decisions. No review or response time is promised. Discuss large integrations and funded work at [chris@nadalang.org](mailto:chris@nadalang.org). Sponsorship does not establish endorsement or authority over translation decisions.
+- Keep canonical source files untouched; never introduce silent ambiguous reverse lookups.
+- Strip credentials, private keys, and student or personal data from all logs and examples.
+- Label model-generated draft translations honestly until qualified human review supplies new evidence.
+- Retain upstream notices and third-party licenses. Contributions use the existing license of the modified files (MPL-2.0 for original engine code). No CLA is required.
 
-## Conduct
-
-Be specific, patient and respectful. Disagreement about wording or implementation is expected; personal attacks and harassment are not. Report conduct concerns privately to the maintainer contact above.
+Maintainer: Christopher Shelley ([chris@nadalang.org](mailto:chris@nadalang.org)).

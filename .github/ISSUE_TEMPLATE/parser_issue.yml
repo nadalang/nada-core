@@ -1,0 +1,35 @@
+name: Parser or projection issue
+description: Report token spans, grammar loading, source preservation or reverse-lookup behavior.
+title: "[Parser] "
+body:
+  - type: markdown
+    attributes:
+      value: Use a minimal example with credentials and personal information removed.
+  - type: input
+    id: revision
+    attributes:
+      label: Repository revision, Node or editor version
+    validations:
+      required: true
+  - type: input
+    id: pair
+    attributes:
+      label: Programming language, locale/script and artifact hash
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Canonical source and exact reproduction steps
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual spans or saved source bytes
+    validations:
+      required: true
+  - type: textarea
+    id: grammar
+    attributes:
+      label: Grammar source revision and build provenance, if relevant
